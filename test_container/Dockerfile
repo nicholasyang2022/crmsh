@@ -11,7 +11,7 @@ RUN zypper -n dup && zypper -n install systemd openssh \
 
 RUN zypper -n addrepo https://download.opensuse.org/repositories/home:/nicholasyang/openSUSE_Tumbleweed/home:nicholasyang.repo && \
     zypper -n --gpg-auto-import-keys refresh home_nicholasyang && \
-    zypper -n install --from home_nicholasyang --allow-vendor-change --oldpackage corosync corosync-libs
+    zypper -n install --from home_nicholasyang --allow-vendor-change --oldpackage corosync corosync-libs corosync-qdevice corosync-qnetd
 
 RUN ssh-keygen -t rsa -f /root/.ssh/id_rsa -N '' && \
     cp /root/.ssh/id_rsa.pub /root/.ssh/authorized_keys && \
